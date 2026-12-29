@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill Site – Internship Portal</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --secondary: #0f172a;
+      --bg-light: #f8fafc;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--secondary);
+      background-color: #fff;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #ffffff;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--secondary);
+      text-decoration: none;
+    }
+
+    .btn-primary-custom {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-primary-custom:hover {
+      background-color: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 60%, #e0e7ff 100%);
+      padding: 80px 0;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--secondary);
+    }
+
+    .hero-img-wrapper {
+      position: relative;
+    }
+
+    .hero-img {
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+
+    .floating-card {
+      position: absolute;
+      background: #ffffff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .floating-card.top-left {
+      top: 24px;
+      left: -20px;
+    }
+
+    .floating-card.bottom-right {
+      bottom: 24px;
+      right: -15px;
+    }
+
+    /* Search Box */
+    .search-box {
+      background: #fff;
+      padding: 10px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Category & Internship Cards */
+    .category-card,
+    .internship-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      background: #fff;
+    }
+
+    .category-card:hover,
+    .internship-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+      border-color: #c7d2fe;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #eef2ff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--secondary);
+      color: #cbd5e1;
+    }
+
+    footer a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 991px) {
+      .hero-title {
+        font-size: 2.1rem;
+      }
+      .floating-card.top-left,
+      .floating-card.bottom-right {
+        position: static;
+        margin-top: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top py-3">
+    <div class="container">
+      <!-- Custom SVG Logo + Brand Name -->
+      <a class="brand-logo" href="#">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#4F46E5"/>
+          <path d="M12 24L18 14L24 22L28 16" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="28" cy="16" r="2.5" fill="#A5B4FC"/>
+        </svg>
+        <span>Skill <span style="color: #4f46e5;">Site</span></span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-semibold">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#internships">Internships</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-primary px-4" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+          <button class="btn btn-primary-custom px-4" data-bs-toggle="modal" data-bs-target="#loginModal">Register</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. Hero Section -->
+  <section id="home" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <!-- Left Content -->
+        <div class="col-lg-6">
+          <span class="hero-badge"><i class="bi bi-stars me-1"></i> Official College Internship Portal</span>
+          <h1 class="hero-title mb-3">Find Your Dream <span style="color: #4f46e5;">Internship</span> & Build Real Skills</h1>
+          <p class="lead text-muted mb-4">
+            Connect directly with verified companies, apply in one click, and kickstart your career right from college.
+          </p>
+
+          <!-- Search Bar -->
+          <div class="search-box mb-4">
+            <form id="searchForm" class="row g-2">
+              <div class="col-md-5">
+                <input type="text" id="searchKeyword" class="form-control border-0" placeholder="Role (e.g. Web, Design)..." />
+              </div>
+              <div class="col-md-4">
+                <select id="searchMode" class="form-select border-0">
+                  <option value="All">All Modes</option>
+                  <option value="Remote">Remote</option>
+                  <option value="On-site">On-site</option>
+                  <option value="Hybrid">Hybrid</option>
+                </select>
+              </div>
+              <div class="col-md-3 d-grid">
+                <button type="submit" class="btn btn-primary-custom rounded-3">
+                  <i class="bi bi-search me-1"></i> Search
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="d-flex gap-4 pt-2">
+            <div>
+              <h4 class="fw-bold mb-0">500+</h4>
+              <small class="text-muted">Companies</small>
+            </div>
+            <div>
+              <h4 class="fw-bold mb-0">2,400+</h4>
+              <small class="text-muted">Students Placed</small>
+            </div>
+            <div>
+              <h4 class="fw-bold mb-0">₹25k</h4>
+              <small class="text-muted">Avg. Stipend</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side Image -->
+        <div class="col-lg-6">
+          <div class="hero-img-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+              alt="Students collaborating on laptops"
+              class="hero-img"
+            />
+            <div class="floating-card top-left">
+              <i class="bi bi-patch-check-fill text-success fs-4"></i>
+              <div>
+                <div>100% Verified</div>
+                <small class="text-muted fw-normal">Trusted Companies</small>
+              </div>
+            </div>
+            <div class="floating-card bottom-right">
+              <i class="bi bi-currency-rupee text-primary fs-4"></i>
+              <div>
+                <div>₹15k – ₹40k</div>
+                <small class="text-muted fw-normal">Monthly Stipend</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Featured Categories -->
+  <section id="categories" class="py-5 my-4">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Explore Top Categories</h2>
+        <p class="text-muted">Choose a field that matches your skills and interest</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <div class="category-card p-4 text-center h-100">
+            <div class="icon-box mx-auto mb-3"><i class="bi bi-code-slash"></i></div>
+            <h6 class="fw-bold mb-1">Web Development</h6>
+            <small class="text-muted">120+ Openings</small>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="category-card p-4 text-center h-100">
+            <div class="icon-box mx-auto mb-3"><i class="bi bi-palette"></i></div>
+            <h6 class="fw-bold mb-1">UI/UX & Graphics</h6>
+            <small class="text-muted">65+ Openings</small>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="category-card p-4 text-center h-100">
+            <div class="icon-box mx-auto mb-3"><i class="bi bi-bar-chart-line"></i></div>
+            <h6 class="fw-bold mb-1">Data Science</h6>
+            <small class="text-muted">45+ Openings</small>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="category-card p-4 text-center h-100">
+            <div class="icon-box mx-auto mb-3"><i class="bi bi-megaphone"></i></div>
+            <h6 class="fw-bold mb-1">Digital Marketing</h6>
+            <small class="text-muted">80+ Openings</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Latest Internships (Filtered via JavaScript) -->
+  <section id="internships" class="py-5" style="background-color: var(--bg-light);">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+          <h2 class="fw-bold mb-1">Featured Internships</h2>
+          <p class="text-muted mb-0">Handpicked opportunities for college students</p>
+        </div>
+        <button class="btn btn-outline-primary btn-sm" onclick="resetFilters()">Show All</button>
+      </div>
+
+      <!-- Cards Container -->
+      <div id="internshipList" class="row g-4"></div>
+    </div>
+  </section>
+
+  <!-- 5. How It Works (Bootstrap Toggle Tabs) -->
+  <section id="how-it-works" class="py-5 my-4">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">How Skill Site Works</h2>
+        <p class="text-muted">Simple 3-step process for both Students and Companies</p>
+      </div>
+
+      <ul class="nav nav-pills justify-content-center mb-4" id="pills-tab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active px-4" data-bs-toggle="pill" data-bs-target="#students-tab" type="button">For Students</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link px-4" data-bs-toggle="pill" data-bs-target="#companies-tab" type="button">For Companies</button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="students-tab">
+          <div class="row g-4 text-center">
+            <div class="col-md-4">
+              <div class="p-4 border rounded-4 h-100">
+                <div class="icon-box mx-auto mb-3"><i class="bi bi-person-plus"></i></div>
+                <h5 class="fw-bold">1. Create Profile</h5>
+                <p class="text-muted mb-0">Sign up with your college email and upload your latest resume.</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-4 border rounded-4 h-100">
+                <div class="icon-box mx-auto mb-3"><i class="bi bi-send-check"></i></div>
+                <h5 class="fw-bold">2. Apply in One Click</h5>
+                <p class="text-muted mb-0">Filter by stipend or mode and submit your application quickly.</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-4 border rounded-4 h-100">
+                <div class="icon-box mx-auto mb-3"><i class="bi bi-briefcase"></i></div>
+                <h5 class="fw-bold">3. Get Hired</h5>
+                <p class="text-muted mb-0">Track status live, attend interviews, and start your internship.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="companies-tab">
+          <div class="row g-4 text-center">
+            <div class="col-md-4">
+              <div class="p-4 border rounded-4 h-100">
+                <div class="icon-box mx-auto mb-3"><i class="bi bi-building"></i></div>
+                <h5 class="fw-bold">1. Register Company</h5>
+                <p class="text-muted mb-0">Create a verified recruiter account in under 2 minutes.</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-4 border rounded-4 h-100">
+                <div class="icon-box mx-auto mb-3"><i class="bi bi-plus-square"></i></div>
+                <h5 class="fw-bold">2. Post Internship</h5>
+                <p class="text-muted mb-0">Add role details, duration, required skills, and monthly stipend.</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-4 border rounded-4 h-100">
+                <div class="icon-box mx-auto mb-3"><i class="bi bi-people"></i></div>
+                <h5 class="fw-bold">3. Shortlist Talent</h5>
+                <p class="text-muted mb-0">Review student profiles and accept top applicants directly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Footer -->
+  <footer class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h5 class="text-white fw-bold mb-2">Skill Site</h5>
+          <p class="small mb-0">
+            A dedicated college internship portal connecting talented students with verified companies.
+          </p>
+        </div>
+        <div class="col-md-3">
+          <h6 class="text-white fw-bold mb-2">Quick Links</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-1"><a href="#home">Home</a></li>
+            <li class="mb-1"><a href="#categories">Categories</a></li>
+            <li class="mb-1"><a href="#internships">Internships</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-white fw-bold mb-2">Contact</h6>
+          <p class="small mb-1"><i class="bi bi-envelope me-2"></i>placement@skillsite.edu.in</p>
+          <p class="small mb-0"><i class="bi bi-geo-alt me-2"></i>Training & Placement Cell, Campus</p>
+        </div>
+      </div>
+      <hr class="border-secondary my-4" />
+      <p class="text-center small mb-0">© 2026 Skill Site. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Login / Register Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold">Welcome to Skill Site</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form onsubmit="handleLogin(event)">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Select Role</label>
+              <select class="form-select" required>
+                <option value="Student">Student</option>
+                <option value="Company">Company</option>
+                <option value="Admin">Admin</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Email Address</label>
+              <input type="email" class="form-control" placeholder="name@college.edu.in" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Password</label>
+              <input type="password" class="form-control" placeholder="Enter password" required />
+            </div>
+            <button type="submit" class="btn btn-primary-custom w-100 py-2">Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apply Modal -->
+  <div class="modal fade" id="applyModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold" id="applyModalTitle">Apply for Internship</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form onsubmit="handleApply(event)">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Full Name</label>
+              <input type="text" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">College Email</label>
+              <input type="email" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Resume Link (Google Drive / PDF)</label>
+              <input type="url" class="form-control" placeholder="https://..." required />
+            </div>
+            <button type="submit" class="btn btn-primary-custom w-100 py-2">Submit Application</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JavaScript -->
+  <script>
+    const internships = [
+      {
+        id: 1,
+        role: "Frontend Web Developer",
+        company: "TechNova Solutions",
+        mode: "Remote",
+        stipend: "₹15,000 / month",
+        duration: "3 Months",
+        location: "Ahmedabad"
+      },
+      {
+        id: 2,
+        role: "Graphic & UI Designer",
+        company: "PixelCraft Studio",
+        mode: "Hybrid",
+        stipend: "₹12,000 / month",
+        duration: "2 Months",
+        location: "Bengaluru"
+      },
+      {
+        id: 3,
+        role: "Python & Data Analyst",
+        company: "DataPulse India",
+        mode: "On-site",
+        stipend: "₹20,000 / month",
+        duration: "6 Months",
+        location: "Pune"
+      },
+      {
+        id: 4,
+        role: "Social Media Marketing",
+        company: "GrowthHive Digital",
+        mode: "Remote",
+        stipend: "₹10,000 / month",
+        duration: "3 Months",
+        location: "Mumbai"
+      },
+      {
+        id: 5,
+        role: "Bootstrap & JS Intern",
+        company: "WebWorks IT",
+        mode: "On-site",
+        stipend: "₹14,000 / month",
+        duration: "4 Months",
+        location: "Surat"
+      },
+      {
+        id: 6,
+        role: "Video Editing Intern",
+        company: "CreatorLab Media",
+        mode: "Remote",
+        stipend: "₹16,000 / month",
+        duration: "3 Months",
+        location: "Delhi"
+      }
+    ];
+
+    function renderInternships(data) {
+      const container = document.getElementById("internshipList");
+      if (data.length === 0) {
+        container.innerHTML = <div class="col-12 text-center py-5 text-muted">No matching internships found.</div>;
+        return;
+      }
+
+      container.innerHTML = data.map(item => `
+        <div class="col-md-6 col-lg-4">
+          <div class="internship-card p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="fw-bold mb-0">${item.role}</h5>
+                <span class="badge bg-primary-subtle text-primary">${item.mode}</span>
+              </div>
+              <p class="text-muted mb-3"><i class="bi bi-building me-1"></i>${item.company}</p>
+              <div class="small text-secondary mb-3">
+                <div class="mb-1"><i class="bi bi-geo-alt me-2"></i>${item.location}</div>
+                <div class="mb-1"><i class="bi bi-clock me-2"></i>${item.duration}</div>
+                <div class="fw-semibold text-success"><i class="bi bi-cash-stack me-2"></i>${item.stipend}</div>
+              </div>
+            </div>
+            <button class="btn btn-primary-custom w-100" onclick="openApplyModal('${item.role}')">
+              Apply Now
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Search & Filter
+    document.getElementById("searchForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const keyword = document.getElementById("searchKeyword").value.toLowerCase().trim();
+      const mode = document.getElementById("searchMode").value;
+
+      const filtered = internships.filter(item => {
+        const matchKeyword =
+          item.role.toLowerCase().includes(keyword) ||
+          item.company.toLowerCase().includes(keyword);
+        const matchMode = mode === "All" || item.mode === mode;
+        return matchKeyword && matchMode;
+      });
+
+      renderInternships(filtered);
+      document.getElementById("internships").scrollIntoView({ behavior: "smooth" });
+    });
+
+    function resetFilters() {
+      document.getElementById("searchKeyword").value = "";
+      document.getElementById("searchMode").value = "All";
+      renderInternships(internships);
+    }
+
+    function openApplyModal(role) {
+      document.getElementById("applyModalTitle").textContent = "Apply for " + role;
+      const modal = new bootstrap.Modal(document.getElementById("applyModal"));
+      modal.show();
+    }
+
+    function handleApply(e) {
+      e.preventDefault();
+      bootstrap.Modal.getInstance(document.getElementById("applyModal")).hide();
+      alert("Application submitted successfully!");
+      e.target.reset();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      bootstrap.Modal.getInstance(document.getElementById("loginModal")).hide();
+      alert("Login successful!");
+      e.target.reset();
+    }
+
+    // Initial render
+    renderInternships(internships);
+  </script>
+</body>
+</html>
